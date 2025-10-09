@@ -1,19 +1,18 @@
-class Task {
+class Task{
     constructor(description){
-        this.descrption = description
-        this.completed = completed
+        this.description = description;
+        this.completed = false;
     }
 
     toggleComplete(){
-        this.completed = !this.completed
+        this.completed = !this.completed;
     }
 }
 
-class taskManager{
+class TaskManager{
     constructor(){
         this.tasks = [];
     }
-
 
     addTask(description){
         const task = new Task(description);
@@ -22,22 +21,23 @@ class taskManager{
     }
 
     removeTask(index){
-        this.tasks.splice(index, 1)
-        this.displayTask()
+        this.tasks.splice(index, 1);
+        this.displayTask();
     }
 
     toggleTaskCompletion(index){
-        this.tasks[index].toggleComplete()
-        this.displayTask()
+        this.tasks[index].toggleComplete();
+        this.displayTask();
     }
 
     displayTask(){
-        const taskList = document.getElementById('task-list')
-        taskList.innerHTML = ''
+        const taskList = document.getElementById('task-list');
+        taskList.innerHTML = '';
 
         this.tasks.forEach((task, index) => {
-            const taskItem = document.createElement('li')
-            taskItem.className = task.completed ? 'completed' : ''
+            const taskItem = document.createElement('li');
+            taskItem.className = task.completed ? 'completed' : '';
+            
             
         })
     }
